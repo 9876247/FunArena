@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FunArena — Play. Smile. Repeat.</title>
+<style>
+:root{--bg:#0b1020;--panel:#151d33;--panel2:#1c2844;--text:#f7f8ff;--muted:#aab4ce;--pink:#ff5ca8;--cyan:#55d9ff;--yellow:#ffd166;--green:#67e8a5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#25366b 0,transparent 32%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px max(5vw,18px);border-bottom:1px solid #ffffff16;position:sticky;top:0;background:#0b1020eF;backdrop-filter:blur(12px);z-index:5}
+.logo{font-size:1.45rem;font-weight:900;letter-spacing:-.7px}.logo span{color:var(--pink)}.tag{font-size:.78rem;color:var(--muted)}
+.wrap{width:min(1100px,90%);margin:auto}.hero{padding:48px 0 28px;display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center}
+h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.02;margin:8px 0 14px;letter-spacing:-2px}.gradient{background:linear-gradient(90deg,var(--pink),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+p{color:var(--muted);line-height:1.6}.hero-card{background:linear-gradient(145deg,#293b6b,#182441);border:1px solid #ffffff20;border-radius:25px;padding:25px;min-height:190px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 20px 60px #0005}
+.hero-emoji{font-size:3.5rem}.pill{display:inline-block;border:1px solid #ffffff25;color:var(--cyan);padding:6px 11px;border-radius:99px;font-size:.75rem;font-weight:700}
+button{border:0;border-radius:12px;padding:12px 17px;font-weight:800;cursor:pointer;background:linear-gradient(90deg,var(--pink),#a879ff);color:white}
+button.secondary{background:#ffffff12;border:1px solid #ffffff25;color:var(--text)}
+section{padding:20px 0 35px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}h2{margin:0;font-size:1.55rem}.section-head small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.game{background:var(--panel);border:1px solid #ffffff14;border-radius:19px;overflow:hidden;transition:.2s}.game:hover{transform:translateY(-4px);border-color:#ffffff45}.art{height:130px;display:grid;place-items:center;font-size:3.5rem;background:linear-gradient(135deg,#263a68,#55305f)}.game:nth-child(2) .art{background:linear-gradient(135deg,#164b62,#282d65)}.game:nth-child(3) .art{background:linear-gradient(135deg,#644225,#42265d)}.game-body{padding:15px}.game h3{margin:0 0 5px}.game p{font-size:.88rem;margin:0 0 13px}.game-foot{display:flex;justify-content:space-between;align-items:center}.free{font-size:.75rem;color:var(--green);font-weight:800}
+.notice{border:1px dashed #ffffff35;border-radius:16px;padding:17px;color:var(--muted);font-size:.9rem;margin:8px 0 35px}
+footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid #ffffff15;font-size:.82rem}
+.modal{display:none;position:fixed;inset:0;background:#050817eF;z-index:10;padding:18px;overflow:auto}.modal.show{display:grid;place-items:center}.box{width:min(520px,100%);background:var(--panel);border:1px solid #ffffff25;border-radius:22px;padding:22px;position:relative}.close{position:absolute;right:15px;top:15px;background:#ffffff15;padding:8px 12px}.target-area{height:250px;border-radius:16px;background:#0d1428;position:relative;overflow:hidden;margin:15px 0;border:1px solid #ffffff20}.target{position:absolute;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--yellow) 25%,#ff8c42 70%);box-shadow:0 0 25px #ffd16688;display:none}.scoreline{display:flex;justify-content:space-between;color:var(--muted);font-weight:700}.question{font-size:1.1rem;font-weight:800;margin:15px 0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answers button{background:var(--panel2);border:1px solid #ffffff20}.answers button:hover{border-color:var(--cyan)}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:32px}.grid{grid-template-columns:1fr 1fr}.art{height:110px}}@media(max-width:430px){.grid{grid-template-columns:1fr}.game{display:grid;grid-template-columns:115px 1fr}.art{height:100%;min-height:130px}.game-body{padding:13px}.tag{display:none}}
+</style>
+</head>
+<body>
+<header><div><div class="logo">🎮 Fun<span>Arena</span></div><div class="tag">Play. Smile. Repeat.</div></div><span class="pill">BETA DEMO</span></header>
+<main class="wrap">
+<div class="hero">
+ <div><span class="pill">WELCOME TO YOUR PLAYGROUND</span><h1>Small games.<br><span class="gradient">Big fun.</span></h1><p>Quick browser games you can play right here. No app download needed for this demo.</p><button onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">Explore games ↓</button></div>
+ <div class="hero-card"><div class="hero-emoji">🕹️✨</div><h2>Your next favourite break starts here.</h2><p style="margin-bottom:0">Made for mobile and desktop browsers.</p></div>
+</div>
+<section id="games"><div class="section-head"><div><h2>Featured games</h2><small>Choose a game and start playing</small></div><span class="pill">3 GAMES</span></div>
+<div class="grid">
+ <article class="game"><div class="art">🎯</div><div class="game-body"><h3>Tap Rush</h3><p>Hit the glowing target as many times as you can in 15 seconds.</p><div class="game-foot"><span class="free">FREE TO PLAY</span><button onclick="openTap()">Play now</button></div></div></article>
+ <article class="game"><div class="art">🧠</div><div class="game-body"><h3>Quick Quiz</h3><p>Test your general knowledge with a quick question.</p><div class="game-foot"><span class="free">FREE TO PLAY</span><button onclick="openQuiz()">Play now</button></div></div></article>
+ <article class="game"><div class="art">🔢</div><div class="game-body"><h3>Number Guess</h3><p>Guess the secret number from 1 to 10.</p><div class="game-foot"><span class="free">FREE TO PLAY</span><button onclick="openGuess()">Play now</button></div></div></article>
+</div></section>
+<div class="notice">✨ <b>Demo note:</b> This is an early prototype. Games run in this page; there are no ads, accounts, payments, or public hosting connected yet.</div>
+</main>
+<footer>© 2026 FunArena · Independent browser-game demo</footer>
+<div class="modal" id="tapModal"><div class="box"><button class="close" onclick="closeModal()">✕</button><span class="pill">TAP RUSH</span><h2>Catch the target!</h2><div class="scoreline"><span>Score: <b id="score">0</b></span><span>Time: <b id="time">15</b>s</span></div><div class="target-area" id="arena"><button class="target" id="target" aria-label="Tap target" onclick="hitTarget()"></button></div><button id="tapStart" onclick="startTap()">Start game</button><p id="tapMsg">Tap the glowing circle to score points.</p></div></div>
+<div class="modal" id="quizModal"><div class="box"><button class="close" onclick="closeModal()">✕</button><span class="pill">QUICK QUIZ</span><h2>One quick question</h2><div class="question">Which planet is known as the Red Planet?</div><div class="answers"><button onclick="quizAnswer(false)">Venus</button><button onclick="quizAnswer(true)">Mars</button><button onclick="quizAnswer(false)">Jupiter</button><button onclick="quizAnswer(false)">Mercury</button></div><p id="quizMsg">Choose your answer.</p></div></div>
+<div class="modal" id="guessModal"><div class="box"><button class="close" onclick="closeModal()">✕</button><span class="pill">NUMBER GUESS</span><h2>Guess the number</h2><p>I'm thinking of a number from 1 to 10.</p><div style="display:flex;gap:10px"><input id="guessInput" type="number" min="1" max="10" placeholder="Your guess" style="min-width:0;flex:1;border-radius:10px;border:1px solid #ffffff30;background:#0d1428;color:white;padding:12px"><button onclick="checkGuess()">Guess</button></div><p id="guessMsg">You have unlimited tries in this demo.</p></div></div>
+<script>
+let score=0,time=15,timer=null;
+function show(id){document.getElementById(id).classList.add('show')}
+function closeModal(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('show'));clearInterval(timer);timer=null;document.getElementById('target').style.display='none'}
+function openTap(){score=0;time=15;document.getElementById('score').textContent=score;document.getElementById('time').textContent=time;document.getElementById('tapMsg').textContent='Tap the glowing circle to score points.';document.getElementById('tapStart').style.display='inline-block';show('tapModal')}
+function moveTarget(){let a=document.getElementById('arena'),t=document.getElementById('target');let maxX=a.clientWidth-65,maxY=a.clientHeight-65;t.style.left=Math.max(0,Math.random()*maxX)+'px';t.style.top=Math.max(0,Math.random()*maxY)+'px'}
+function startTap(){score=0;time=15;document.getElementById('score').textContent=score;document.getElementById('time').textContent=time;document.getElementById('tapStart').style.display='none';document.getElementById('target').style.display='block';moveTarget();timer=setInterval(()=>{time--;document.getElementById('time').textContent=time;if(time<=0){clearInterval(timer);timer=null;document.getElementById('target').style.display='none';document.getElementById('tapMsg').textContent='Time up! Your score: '+score;document.getElementById('tapStart').textContent='Play again';document.getElementById('tapStart').style.display='inline-block'}},1000)}
+function hitTarget(){if(time>0){score++;document.getElementById('score').textContent=score;moveTarget()}}
+function openQuiz(){document.getElementById('quizMsg').textContent='Choose your answer.';show('quizModal')}
+function quizAnswer(ok){document.getElementById('quizMsg').textContent=ok?'Correct! 🎉 Mars is the Red Planet.':'Not quite! The correct answer is Mars.'}
+let secret=Math.floor(Math.random()*10)+1;
+function openGuess(){secret=Math.floor(Math.random()*10)+1;document.getElementById('guessInput').value='';document.getElementById('guessMsg').textContent='You have unlimited tries in this demo.';show('guessModal')}
+function checkGuess(){let v=Number(document.getElementById('guessInput').value),m=document.getElementById('guessMsg');if(!Number.isInteger(v)||v<1||v>10){m.textContent='Enter a whole number from 1 to 10.'}else if(v===secret){m.textContent='You got it! 🎉 Start a new round to play again.'}else{m.textContent=v<secret?'Try a higher number.':'Try a lower number.'}}
+</script>
+</body></html>
